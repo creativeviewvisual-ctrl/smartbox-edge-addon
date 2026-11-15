@@ -167,6 +167,23 @@ diagnóstico **`sensor.*_rede`** ("Endereco na rede", atributos `ip`, `familia`,
   identidade de fábrica, ex. luzes `u08`) **nunca** confere com o ESP cadastrado, mesmo com o identificador igual.
 - Log da sonda: `· K respondendo como OUTRO aparelho no endereço cadastrado`.
 
+## Assinatura do firmware no aviso (0.16.0) — a central confere e repassa o que o ESP vai conferir
+
+Desenho: `obsidian-docs/features/Assinatura do Firmware no ESP.md` (S1, S5). Ao lado de cada `.bin` da pasta
+**manual** (`/share/smartbox-ota`) pode haver um `<arquivo>.bin.msig`: a assinatura ed25519 de um manifesto curto
+(`SBX1|família|placa|versão|tamanho|sha256`), gerada no PC por `scripts/firmware/assinar.mjs assinar`.
+
+- **Sem `.msig`:** o aviso sai idêntico ao de antes (nenhum campo novo). Nada muda para quem já usa.
+- **`.msig` que confere** (com a `firmware_chave_publica` das options): o aviso leva `sig` e `sha256` (o ESP remonta o manifesto e confere antes de baixar), e o log diz `[assinado]`.
+- **`.msig` que não confere** (da outra placa, de outra versão, de outra chave, `.bin` alterado, add-on sem a chave
+  pública): a variante **não é anunciada** e o log diz o motivo, uma vez por arquivo. Conserta-se trocando o `.msig`
+  ou tirando-o da pasta.
+- A central não tem a chave privada e não assina nada.
+- Pacote da **nuvem** (`/data/ota`) ainda sai sem `sig`: fora do alcance desta versão.
+- Ao publicar à mão, mover **o `.msig` antes do `.bin`**; se o `.bin` chegar primeiro, o primeiro aviso sai sem
+  `sig` e o seguinte (um ciclo depois) já sai com ela.
+- Firmware anterior à frente da assinatura ignora o campo `sig`.
+
 ## Volta automática do firmware (0.15.0) — a central conta o que a OTA fez em cada ESP
 
 Desenho: `obsidian-docs/features/Volta Automatica do Firmware.md`. A partir do ar V12 o ESP liga a
