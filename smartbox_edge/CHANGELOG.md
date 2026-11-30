@@ -1,3 +1,9 @@
+## 0.17.2 — 2026-11-30
+
+- Imagem: `ghcr.io/creativeviewvisual-ctrl/smartbox-edge-{arch}:0.17.2`
+- Digest aarch64: `sha256:a393ee7b3efc8c6a491ff74cf189406d840d38bd89dea8741668f0a60dbbed2b` · amd64: `sha256:291f6079e47aba862e1298da427b81e6b27d055f824c6e30ab6a85349c0f9ede` (iguais ao Release da tag, conferido pelo workflow)
+- Tag do monorepo: `edge/v0.17.2` (commit `31b28da2e3c6f08a696fee9f3e7dbefb993dde06`)
+
 ## 0.17.1 — 2026-11-30
 
 - Imagem: `ghcr.io/creativeviewvisual-ctrl/smartbox-edge-{arch}:0.17.1`
