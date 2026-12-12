@@ -11,7 +11,7 @@
 name: SmartBox Edge
 # Bump de versao OBRIGATORIO a cada mudanca de codigo: o Supervisor do HA cacheia
 # a imagem por versao — sem bump, o Rebuild reusa a imagem antiga (visto 2026-07-03).
-version: "0.18.0"
+version: "0.19.0"
 slug: smartbox_edge
 # Imagem pronta no GHCR (gerado por services/edge/scripts/gerar-manifesto.mjs — NAO editar a mao;
 # a fonte e services/edge/config.yaml no monorepo). O Supervisor usa a tag = version.
@@ -59,6 +59,13 @@ options:
   # sai de la. Pacote assinado so e gravado se a assinatura bater; sem chave aqui, pacote
   # assinado e recusado (e com a chave global LIGADA so pacote assinado desce).
   firmware_chave_publica: ""
+  # Atualizar o Home Assistant por ordem do painel (0.19.0). Freio LOCAL, nasce desligado:
+  #   desligado = a central recusa toda ordem de atualização (e solta o trinco, se estiver fechado);
+  #   botao     = aceita a ordem que o responsavel manda pelo botao com PIN do painel.
+  # A central so instala a versao que o Supervisor DESTE Pi oferece, sempre com backup.
+  permitir_atualizar_ha: "desligado"
+  # O Tailscale e um dos dois caminhos de acesso ao Pi: so entra com esta opcao a parte.
+  permitir_atualizar_tailscale: false
 schema:
   cloud_url: url
   edge_key: password
@@ -68,3 +75,5 @@ schema:
   esp_portal_pass: password
   healthchecks_ping_url: str?
   firmware_chave_publica: str?
+  permitir_atualizar_ha: list(desligado|botao)?
+  permitir_atualizar_tailscale: bool?
